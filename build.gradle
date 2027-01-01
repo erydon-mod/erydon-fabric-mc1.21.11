@@ -138,6 +138,8 @@ dependencies {
     modCompileOnly "maven.modrinth:modmenu:fgxpDAZu"
     modRuntimeOnly "maven.modrinth:modmenu:fgxpDAZu"
     modTestImplementation "maven.modrinth:worldedit:oY3E2pzA"
+    // Loom removes WorldEdit's nested mod metadata when remapping the test classpath.
+    modTestRuntimeOnly("org.enginehub.worldeditcui-protocol:worldeditcui-protocol-fabric-mc1.21.11:4.0.2") { transitive = false }
     modTestImplementation "maven.modrinth:rei:QEiKPzyl"
     modTestImplementation "maven.modrinth:cloth-config:H5PKdRcX"
     modTestImplementation "maven.modrinth:jei:EyMfb3aZ"
