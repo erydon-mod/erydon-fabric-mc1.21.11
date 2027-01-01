@@ -55,10 +55,10 @@ public final class GlazingVerticalDiagonalMigrationLaunchChecks {
             for (Direction facing : Direction.Plane.HORIZONTAL) for (boolean wet : new boolean[]{false, true}) {
                 var expected = block.defaultBlockState().setValue(GlazingVerticalSlopeBlock.FACING, facing).setValue(GlazingVerticalSlopeBlock.WATERLOGGED, wet);
                 CompoundTag saved = NbtUtils.writeBlockState(expected);
-                saved.putString("id", oldId.toString());
+                saved.putString("Name", oldId.toString());
                 var restored = NbtUtils.readBlockState(BuiltInRegistries.BLOCK, saved);
                 require(restored == expected, "Published world/structure palette lost glazing state: " + saved);
-                require(NbtUtils.writeBlockState(restored).getString("id").orElseThrow().equals(id.toString()), "Restored palette did not save canonical ID");
+                require(NbtUtils.writeBlockState(restored).getString("Name").orElseThrow().equals(id.toString()), "Restored palette did not save canonical ID");
                 String command = oldId + "[facing=" + facing.getSerializedName() + ",waterlogged=" + wet + "]";
                 require(BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK, command, false).blockState() == expected,
                         "Published command/tool block state no longer resolves: " + command);
