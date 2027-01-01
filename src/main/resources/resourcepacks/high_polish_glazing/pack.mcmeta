@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "min_format": 75,
+    "max_format": 75,
+    "description": {
+      "translate": "resourcepack.erydon.high_polish_glazing"
+    }
+  }
+}
