@@ -11,6 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ClusterManualLockStateTest {
     @Test
     void publishedPositionDataIsIndexedWithoutChangingItsSaveFormat() {
+        net.minecraft.SharedConstants.tryDetectVersion();
+        net.minecraft.server.Bootstrap.bootStrap();
         BlockPos column = new BlockPos(-17, 80, 15);
         BlockPos wall = new BlockPos(-16, 48, 16);
         CompoundTag locks = new CompoundTag();

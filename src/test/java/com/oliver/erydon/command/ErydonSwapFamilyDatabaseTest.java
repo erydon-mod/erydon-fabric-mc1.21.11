@@ -8,6 +8,7 @@ import com.oliver.erydon.util.ErydonIdNaming;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.Identifier;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -25,6 +26,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ErydonSwapFamilyDatabaseTest {
+    @BeforeAll
+    static void bootstrapCommands() {
+        net.minecraft.SharedConstants.tryDetectVersion();
+        net.minecraft.server.Bootstrap.bootStrap();
+    }
+
     @Test
     void glaciumHewnToRusticatedHasARealMultifaceDestination() throws IOException {
         assertCommandParses("swap box \"Glacium Hewn\" \"Glacium Rusticated\" 8304 68 3201 8239 99 3153");

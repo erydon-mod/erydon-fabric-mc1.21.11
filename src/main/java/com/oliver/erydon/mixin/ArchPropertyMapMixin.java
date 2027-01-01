@@ -15,7 +15,7 @@ import java.util.List;
 /** Pool only the completed property map retained by the owner-specific state. */
 @Mixin(StateDefinition.class)
 public abstract class ArchPropertyMapMixin {
-    @ModifyArg(method = "lambda$new$3", at = @At(value = "INVOKE",
+    @ModifyArg(method = "method_28484", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/block/state/StateDefinition$Factory;create(Ljava/lang/Object;Lit/unimi/dsi/fastutil/objects/Reference2ObjectArrayMap;Lcom/mojang/serialization/MapCodec;)Ljava/lang/Object;"),
             index = 1, require = 0)
     private static Reference2ObjectArrayMap<Property<?>, Comparable<?>> erydon$shareArchProperties(

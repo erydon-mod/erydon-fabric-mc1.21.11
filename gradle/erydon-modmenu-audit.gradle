@@ -357,7 +357,7 @@ tasks.register('auditErydonModMenuSources') {
                 'https://www.curseforge.com/members/erydon/projects',
                 'message.erydon_family.resource_packs.modrinth',
                 'message.erydon_family.resource_packs.curseforge',
-                'client.player.sendSystemMessage(message)'
+                'client.player.displayClientMessage(message, false)'
         ].each { marker ->
             requireAudit(packNoticeSource.contains(marker),
                     "resource-pack join notice is missing contract marker: ${marker}")

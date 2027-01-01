@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.Identifier;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -15,6 +16,12 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ErydonSwapOverlayTest {
+    @BeforeAll
+    static void bootstrapCommands() {
+        net.minecraft.SharedConstants.tryDetectVersion();
+        net.minecraft.server.Bootstrap.bootStrap();
+    }
+
     @Test
     void everyOverlayInTheSourceInventorySwapsBothWaysWithoutChangingMaterialMotifOrShape() throws Exception {
         Set<Identifier> ids = inventory();

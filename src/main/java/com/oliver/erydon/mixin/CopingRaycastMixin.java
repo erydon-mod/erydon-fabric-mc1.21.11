@@ -28,7 +28,7 @@ public interface CopingRaycastMixin {
         BlockHitResult cap = CopingRaycast.closest(view,from,end,pos,state,original);
         return CorniceRaycast.closest(view,from,end,pos,state,cap);
     }
-    @WrapOperation(method = "lambda$clip$2", at = @At(value = "INVOKE",
+    @WrapOperation(method = "method_17743", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/BlockGetter;clipWithInteractionOverride(Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/VoxelShape;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/phys/BlockHitResult;"))
     default BlockHitResult erydon$targetOverhangingParts(BlockGetter view, Vec3 from, Vec3 end, BlockPos cell,
             VoxelShape shape, BlockState state, Operation<BlockHitResult> original, @Local(argsOnly = true) ClipContext context) {

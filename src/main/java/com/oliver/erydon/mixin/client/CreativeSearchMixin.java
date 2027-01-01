@@ -18,7 +18,7 @@ import java.util.stream.Stream;
 /** 1.21 indexes with a registry-backed context, so a null world no longer identifies a search. */
 @Mixin(SessionSearchTrees.class)
 abstract class CreativeSearchMixin {
-    @ModifyReturnValue(method = "lambda$getTooltipLines$0", at = @At("RETURN"))
+    @ModifyReturnValue(method = "method_60365", at = @At("RETURN"))
     private static Stream<Component> erydon$searchTerms(Stream<Component> original, Item.TooltipContext context,
                                                    TooltipFlag type, ItemStack stack) {
         if (!type.isCreative() || context == Item.TooltipContext.EMPTY
